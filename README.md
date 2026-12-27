@@ -148,3 +148,13 @@ The full report is committed as `reports/eval_report.json`. Latency varies with 
 - Auth is custom bearer tokens for evaluation, not a full dynamic OAuth authorization service.
 
 See `DEPLOYMENT.md` for exact GitHub + Render steps, `ARCHITECTURE.md` for implementation details and `WALKTHROUGH.md` for the evaluator's questions.
+
+## AI Usage Log
+
+- ChatGPT assisted with architecture planning, source code generation,
+  security guardrails, debugging, tests and documentation.
+- I ran the application locally, tested ordering, allergy protection,
+  double confirmation and live order tracking.
+- I configured GitHub and Render deployment and executed the remote
+  MCP smoke test and all 40 evaluation intents.
+- AI-assisted implementation was used in accordance with the contest rules.
