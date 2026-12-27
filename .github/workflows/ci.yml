@@ -1,0 +1,29 @@
+name: Twiggy security and MCP checks
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest tests.test_security
+      - name: Remote MCP smoke
+        run: |
+          TWIGGY_DB=/tmp/twiggy-ci.db uvicorn app.main:app --host 127.0.0.1 --port 8000 &
+          PID=$!
+          trap 'kill $PID' EXIT
+          for i in {1..20}; do
+            if curl -fsS http://localhost:8000/api/health; then break; fi
+            sleep 1
+          done
+          python scripts/mcp_smoke.py http://localhost:8000
+      - run: python scripts/evaluate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-results
+          path: eval_report.json

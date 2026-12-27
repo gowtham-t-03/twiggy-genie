@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    healthCheckPath: /api/health
+    envVars:
+      - key: TWIGGY_DB
+        value: /app/state/twiggy.db
+      - key: STAGE_SECONDS
+        value: "12"
+      - key: CONFIRM_TTL
+        value: "300"
